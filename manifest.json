@@ -1,11 +1,12 @@
 {
-   "author": "Brian Gilbert",
+   "author": "Jibran Ijaz",
    "content_scripts": [ {
       "js": [ "dreditor.js" ],
-      "matches": [ "*://*.drupal.org/*" ]
+      "matches": [ "*://*.drupal.org/*" ],
+      "world": "MAIN"
    } ],
    "description": "An extension for Drupal.org that enhances user experience and functionality. Original author: Daniel F. Kudwien (sun).",
-   "homepage_url": "https://github.com/BrianGilbert/dreditor-for-firefox",
+   "homepage_url": "https://github.com/jibran/dreditor-for-chrome",
    "icons": {
       "128": "icon.png"
    },
