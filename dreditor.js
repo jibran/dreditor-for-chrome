@@ -2642,11 +2642,17 @@ Drupal.dreditor.syntaxAutocomplete.prototype.suggestions.comment = function (nee
 
 Drupal.behaviors.dreditorFilterIssueCredits = {
   attach: ()=> {
+    const summary = document.querySelector('.credit-summary');
+
+    // If there's no credit summary or comment section, this feature is not applicable.
+    if (!summary) {
+      return;
+    }
+
     if (document.body.classList.contains('🪄')) {
       return;
     }
     document.body.classList.add('🪄');
-    const summary = document.querySelector('.credit-summary');
     const summaryFilter = document.createElement('div');
     summary.parentNode.insertBefore(summaryFilter, summary);
     const createResetButton = () => {
@@ -2669,7 +2675,13 @@ Drupal.behaviors.dreditorFilterIssueCredits = {
     summary.parentNode.insertBefore(resetFilter, summary);
 
     const commentsSection = document.querySelector('section.comment-wrapper');
+    if (!commentsSection) {
+      return;
+    }
     const title = commentsSection.querySelector('h2.title');
+    if (!title) {
+      return;
+    }
     const resetFilterTop = createResetButton();
     commentsSection.insertBefore(resetFilterTop, title.nextSibling);
     document.querySelectorAll('input[data-by]').forEach(el => {
@@ -2701,7 +2713,9 @@ Drupal.behaviors.dreditorFilterIssueCredits = {
           }
           mra.style.display = 'none';
         });
-        scrollTo.scrollIntoView();
+        if (scrollTo) {
+          scrollTo.scrollIntoView();
+        }
         summaryFilter.textContent = `Filtered to: ${selectedUser}`;
         title.textContent = `Comments (filtered to: ${selectedUser})`;
         resetFilter.style.display = 'block';
